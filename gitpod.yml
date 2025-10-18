@@ -1,0 +1,17 @@
+image: gitpod/workspace-python-3.10
+
+tasks:
+  - name: Setup Kafka environment
+    init: |
+      pip install kafka-python
+      docker-compose up -d
+    command: |
+      echo "Kafka is running! Try running:"
+      echo "python producer.py"
+      echo "python consumer.py"
+
+ports:
+  - port: 9092
+    onOpen: ignore
+  - port: 2181
+    onOpen: ignore
